@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quad Tendinopathy — Unified Clinical Protocol</title>
+<!-- iOS PWA / Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quad Protocol">
+<meta name="theme-color" content="#516171">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#516171;--peri:#B3D1ED;--cg:#D0D7DE;--ws:#F0EFEC;--gw:#FFFAFF;--ps:#C5DBF0;--al:#E6E5E0;--gc:#E2EDDA;--fb:#0B0B0B;--sr:#F0D6D6;--sg:#D4EDCC;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--gw);color:var(--fb);line-height:1.55;-webkit-text-size-adjust:100%;}
+
+/* HEADER */
+.hdr{background:var(--slate);color:#fff;padding:18px 16px;text-align:center;}
+.hdr h1{font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase;}
+.hdr p{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:11px;opacity:.8;margin-top:2px;}
+
+/* TOP TOGGLE */
+.top-toggle{display:flex;gap:0;margin:0;background:var(--fb);flex-wrap:wrap;}
+.top-btn{flex:1;min-width:120px;padding:13px 8px;text-align:center;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,.5);transition:all .25s;border-bottom:3px solid transparent;}
+.top-btn.active{color:#fff;border-bottom:3px solid var(--peri);background:rgba(255,255,255,.06);}
+.top-section{display:none;}
+.top-section.active{display:block;}
+
+.ctn{max-width:1120px;margin:0 auto;padding:20px 14px 50px;}
+.stitle{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--slate);margin-bottom:12px;padding-bottom:4px;border-bottom:2px solid var(--peri);}
+
+/* SUB TABS */
+.tabs{display:flex;gap:0;border-radius:8px 8px 0 0;overflow:hidden;flex-wrap:wrap;}
+.tab{flex:1;min-width:0;padding:10px 6px;text-align:center;cursor:pointer;font-weight:600;font-size:11px;letter-spacing:.3px;text-transform:uppercase;background:var(--cg);color:var(--slate);transition:all .2s;border-right:1px solid #bcc4cc;}
+.tab:last-child{border-right:none;}
+.tab.active{background:var(--slate);color:#fff;}
+.tp{display:none;border:1px solid var(--cg);border-top:none;border-radius:0 0 8px 8px;padding:16px;background:#fff;margin-bottom:20px;}
+.tp.active{display:block;}
+
+/* ISO NOTE */
+.iso-n{padding:11px 12px;border-radius:6px;font-size:12px;margin-bottom:8px;border-left:3px solid var(--slate);line-height:1.55;}
+.iso-n.ov{background:var(--gc);}
+.iso-n.yi{background:var(--ps);}
+.iso-n.neu{background:var(--ws);}
+.iso-n strong{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:2px;}
+.iso-n.ov strong{color:#3d6e3d;}
+.iso-n.yi strong{color:var(--slate);}
+.iso-n.neu strong{color:var(--slate);}
+
+/* TABLES */
+.xt{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px;}
+.xt th{text-align:left;padding:6px 7px;background:var(--slate);color:#fff;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.3px;}
+.xt td{padding:6px 7px;border-bottom:1px solid var(--cg);}
+.xt tr:nth-child(even) td{background:var(--ws);}
+.xt tr:nth-child(odd) td{background:var(--gw);}
+
+/* CRITERIA */
+.crit{background:var(--gc);padding:10px 12px;border-radius:6px;font-size:11.5px;border-left:3px solid #6aa84f;margin-top:10px;}
+.crit strong{font-size:10px;text-transform:uppercase;letter-spacing:.5px;display:block;color:#3d6e3d;margin-bottom:3px;}
+
+/* RULES */
+.rl{padding:10px 12px;border-radius:6px;font-size:11.5px;margin-bottom:10px;}
+.rl.sky{background:var(--ps);border-left:3px solid var(--slate);}
+.rl.grn{background:var(--gc);border-left:3px solid #6aa84f;}
+.rl.red{background:#FDE8E8;border-left:3px solid #c0392b;}
+.rl.wrm{background:var(--ws);border-left:3px solid var(--cg);}
+.rl.amb{background:#FFF3CD;border-left:3px solid #e69138;}
+.rl strong{font-size:10px;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:3px;}
+.rl.sky strong{color:var(--slate);}
+.rl.grn strong{color:#3d6e3d;}
+.rl.red strong{color:#8b2020;}
+.rl.amb strong{color:#7a5a00;}
+.rl ul{padding-left:16px;margin:0;}
+.rl li{margin-bottom:3px;line-height:1.5;}
+
+/* PARAMS */
+.pms{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.pm{background:var(--ps);padding:7px 9px;border-radius:5px;flex:1;min-width:110px;}
+.pm .lb{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:9px;text-transform:uppercase;letter-spacing:.3px;color:var(--slate);}
+.pm .vl{font-weight:600;font-size:12px;}
+
+/* SPECTRUM */
+.spec-bar{display:flex;gap:0;border-radius:8px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 8px rgba(81,97,113,.1);}
+.sp{flex:1;padding:10px 6px;text-align:center;}
+.sp h5{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;}
+.sp p{font-size:9.5px;line-height:1.3;}
+.sp .fr{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:9px;margin-top:3px;padding:1px 6px;border-radius:8px;display:inline-block;background:rgba(255,255,255,.45);}
+.s1{background:#8FBF8F;}.s2{background:var(--ps);}.s3{background:var(--peri);}.s4{background:#C4AEDB;}
+
+/* TRAFFIC */
+.tl{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.tl-i{flex:1;min-width:200px;border-radius:6px;padding:10px 12px;}
+.tl-i.g{background:var(--gc);border-left:3px solid #6aa84f;}
+.tl-i.a{background:#FFF3CD;border-left:3px solid #e69138;}
+.tl-i.r{background:#FDE8E8;border-left:3px solid #c0392b;}
+.tl-i h5{font-weight:700;font-size:11.5px;margin-bottom:2px;}
+.tl-i p{font-size:11.5px;line-height:1.45;}
+
+/* RTP */
+.rtp{border-radius:8px;overflow:hidden;box-shadow:0 1px 8px rgba(81,97,113,.06);margin-bottom:12px;}
+.rtp-r{display:flex;border-bottom:1px solid var(--cg);}
+.rtp-r:last-child{border-bottom:none;}
+.rtp-w{width:80px;min-width:80px;padding:8px 6px;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:11px;text-align:center;}
+.rtp-c{flex:1;padding:8px 10px;background:#fff;}
+.rtp-c .ti{font-weight:600;font-size:12px;}
+.rtp-c .de{font-size:11px;color:#555;}
+.rtp-d{width:48px;min-width:48px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;font-size:10px;color:var(--slate);background:var(--ws);}
+
+/* MAINT GRID */
+.mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
+.mc{background:var(--ws);padding:10px 12px;border-radius:6px;}
+.mc h5{font-weight:700;font-size:11px;text-transform:uppercase;color:var(--slate);margin-bottom:3px;}
+.mc p{font-size:11.5px;line-height:1.45;}
+
+/* HEURISTIC SPECIFIC */
+.iso-cmp{display:grid;gap:0;border-radius:8px;overflow:hidden;box-shadow:0 1px 10px rgba(81,97,113,.1);margin-bottom:14px;}
+.iso-col{padding:14px 12px;}
+.iso-col.ov{background:var(--gc);}
+.iso-col.yi{background:var(--ps);}
+.iso-col h3{font-weight:700;font-size:14px;margin-bottom:3px;}
+.iso-col .sub{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:11px;color:var(--slate);margin-bottom:8px;}
+.iso-col p{font-size:12px;margin-bottom:6px;line-height:1.5;}
+.iso-col .mech{background:rgba(255,255,255,.55);padding:8px 10px;border-radius:5px;font-size:11.5px;margin-bottom:6px;border-left:3px solid var(--slate);}
+.iso-col .vrd{font-weight:700;font-size:11px;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:3px;}
+.iso-col.ov .vrd{background:rgba(106,168,79,.2);}
+.iso-col.yi .vrd{background:rgba(81,97,113,.12);}
+.vs-div{background:var(--slate);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;padding:6px;}
+
+/* CHAIN CARDS */
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.ch{border-radius:8px;padding:12px;box-shadow:0 1px 6px rgba(81,97,113,.06);}
+.ch.okc{background:#fff;border-top:3px solid var(--peri);}
+.ch.ckc{background:#fff;border-top:3px solid #6aa84f;}
+.ch h4{font-weight:700;font-size:12px;text-transform:uppercase;color:var(--slate);margin-bottom:4px;}
+.ch p{font-size:11.5px;margin-bottom:4px;line-height:1.45;}
+.rom-bar{display:flex;gap:2px;margin:6px 0;}
+.rom-s{height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#fff;}
+.rom-sf{background:#6aa84f;}.rom-ct{background:#e69138;}.rom-av{background:#c0392b;}
+
+/* PARADIGM */
+.para{border-radius:8px;overflow:hidden;box-shadow:0 1px 10px rgba(81,97,113,.1);margin-bottom:14px;}
+.para-old{background:var(--sr);padding:14px;}
+.para-new{background:var(--gc);padding:14px;}
+.para-ar{background:var(--slate);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;padding:6px;}
+.para h4{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;}
+.para-old h4{color:#934848;}
+.para-new h4{color:#3d6e3d;}
+.para p{font-size:11.5px;line-height:1.5;margin-bottom:4px;}
+
+/* EV CARDS */
+.ev-g{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px;}
+.ev{background:#fff;border-radius:6px;padding:10px 12px;box-shadow:0 1px 4px rgba(81,97,113,.05);border-top:3px solid var(--peri);}
+.ev h5{font-weight:700;font-size:11px;color:var(--slate);text-transform:uppercase;margin-bottom:3px;}
+.ev p{font-size:11.5px;line-height:1.45;}
+.ev .st{display:inline-block;margin-top:4px;background:var(--ps);padding:2px 7px;border-radius:3px;font-weight:600;font-size:10px;color:var(--slate);}
+
+/* RESEARCHER */
+.rs-g{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px;}
+.rs{background:#fff;border-radius:6px;padding:10px 12px;box-shadow:0 1px 4px rgba(81,97,113,.05);display:flex;gap:10px;align-items:flex-start;}
+.rs-ic{width:36px;height:36px;border-radius:50%;background:var(--slate);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.rs-in h4{font-weight:700;font-size:13px;}
+.rs-in .rl2{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:10.5px;color:var(--slate);margin-bottom:3px;}
+.rs-in p{font-size:11.5px;line-height:1.45;}
+.rs-tg{display:inline-block;margin-top:4px;margin-right:3px;background:var(--ps);padding:1px 6px;border-radius:8px;font-size:9.5px;font-weight:600;color:var(--slate);}
+
+/* TUURA */
+.tu{background:var(--slate);color:#fff;border-radius:8px;padding:14px;margin-bottom:14px;}
+.tu h3{font-weight:700;font-size:14px;margin-bottom:3px;}
+.tu .sub2{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:11px;opacity:.7;margin-bottom:10px;}
+.tu-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.tu-ep{background:rgba(255,255,255,.1);border-radius:5px;padding:8px 10px;}
+.tu-ep .en{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;opacity:.7;margin-bottom:1px;}
+.tu-ep .et{font-weight:600;font-size:11.5px;margin-bottom:1px;}
+.tu-ep .eg{font-size:10px;opacity:.75;}
+
+/* PROGRESSION LADDER */
+.prog-lad{display:flex;flex-direction:column;gap:0;margin-bottom:14px;}
+.prog-rung{display:flex;align-items:stretch;border-bottom:1px solid var(--cg);}
+.prog-rung:last-child{border-bottom:none;}
+.prog-num{width:44px;min-width:44px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;font-size:13px;color:#fff;}
+.prog-body{flex:1;padding:8px 10px;background:#fff;}
+.prog-body .ti{font-weight:600;font-size:12px;}
+.prog-body .de{font-size:11px;color:#555;margin-top:1px;}
+.prog-body .dose{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:10px;font-weight:600;color:var(--slate);margin-top:2px;}
+.prog-int{width:60px;min-width:60px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;background:var(--ws);color:var(--slate);}
+
+/* 3-DOMAIN CARDS */
+.dom-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+.dom{border-radius:8px;padding:12px;text-align:center;}
+.dom.br{background:var(--ps);border-top:3px solid var(--slate);}
+.dom.mu{background:var(--gc);border-top:3px solid #6aa84f;}
+.dom.kc{background:var(--ws);border-top:3px solid var(--cg);}
+.dom h5{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;color:var(--slate);}
+.dom p{font-size:11px;line-height:1.4;}
+
+/* WORKOUT CARD */
+.wk-card{border-radius:8px;overflow:hidden;box-shadow:0 1px 8px rgba(81,97,113,.06);margin-bottom:10px;}
+.wk-hdr{background:var(--slate);color:#fff;padding:8px 12px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between;align-items:center;}
+.wk-hdr .wk-tag{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:9px;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:10px;}
+.wk-row{display:flex;border-bottom:1px solid var(--cg);}
+.wk-row:last-child{border-bottom:none;}
+.wk-cat{width:90px;min-width:90px;padding:8px 6px;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;text-align:center;}
+.wk-cat.land{background:#d4edcc;color:#3d6e3d;}
+.wk-cat.jump{background:var(--ps);color:var(--slate);}
+.wk-cat.accel{background:#FFF3CD;color:#7a5a00;}
+.wk-cat.cod{background:var(--sr);color:#8b2020;}
+.wk-det{flex:1;padding:8px 10px;background:#fff;}
+.wk-det .ti{font-weight:600;font-size:11.5px;}
+.wk-det .de{font-size:10.5px;color:#555;margin-top:1px;line-height:1.4;}
+.wk-dose{width:70px;min-width:70px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:10px;color:var(--slate);background:var(--ws);text-align:center;line-height:1.3;}
+
+.fn{text-align:center;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:10px;color:var(--slate);padding:14px;border-top:1px solid var(--cg);margin-top:12px;}
+
+/* BOTTOM LINE BOX */
+.bl{background:var(--ws);border-radius:6px;padding:12px;font-size:12px;border-left:3px solid var(--slate);margin-bottom:12px;line-height:1.55;}
+.bl strong{color:var(--slate);}
+
+/* CORRECTIVE SEQ */
+.corr{counter-reset:corrstep;}
+.corr-i{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--cg);font-size:11.5px;}
+.corr-i:last-child{border-bottom:none;}
+.corr-i::before{counter-increment:corrstep;content:counter(corrstep);font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;font-size:11px;background:var(--slate);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.corr-i .cn{font-weight:600;}
+
+@media(max-width:600px){
+  .ch-grid,.mg,.tu-g,.dom-g{grid-template-columns:1fr;}
+  .tl,.spec-bar{flex-direction:column;}
+  .iso-cmp{grid-template-columns:1fr !important;}
+  .top-btn{font-size:10px;padding:10px 4px;}
+  .tab{font-size:9.5px;padding:8px 4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Quad Tendinopathy — Unified Clinical Protocol</h1>
+  <p>Research Heuristic · Rehab Roadmap · Store-and-Release Programming</p>
+</div>
+
+<!-- TOP TOGGLE -->
+<div class="top-toggle">
+  <div class="top-btn active" onclick="showTop(0)">Research</div>
+  <div class="top-btn" onclick="showTop(1)">Roadmap</div>
+  <div class="top-btn" onclick="showTop(2)">Store &amp; Release</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION A: RESEARCH HEURISTIC              -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="top-section active" id="sec-0">
+<div class="ctn">
+
+<div class="tabs">
+  <div class="tab active" onclick="showSub(0,0)">Isometric Types</div>
+  <div class="tab" onclick="showSub(0,1)">OKC vs CKC</div>
+  <div class="tab" onclick="showSub(0,2)">Paradigm</div>
+  <div class="tab" onclick="showSub(0,3)">Researchers</div>
+</div>
+
+<!-- H-TAB 0: ISO TYPES -->
+<div class="tp active" data-group="0">
+<div class="stitle">Yielding vs Overcoming Isometrics — Why It Matters for Tendons</div>
+
+<div class="iso-cmp" style="grid-template-columns:1fr 1fr;">
+  <div class="iso-col yi">
+    <h3>Yielding Isometric</h3>
+    <div class="sub">Holding a load in position — resisting lengthening</div>
+    <p><strong>Example:</strong> Holding a heavy leg press at 60°, Spanish squat hold, wall sit.</p>
+    <div class="mech"><strong>Mechanism:</strong> Gravity/external load creates demand. Athlete must match load exactly. Inherent jerk risk if fatigued — load drops suddenly, creating rapid tendon stretch.</div>
+    <p><strong>Best for:</strong> Pain modulation (Rio protocol), performance stiffness training, later-phase rehab.</p>
+    <div class="vrd">Primary entry point for quad tendinopathy — better tolerated early</div>
+  </div>
+  <div class="iso-col ov">
+    <h3>Overcoming Isometric</h3>
+    <div class="sub">Pushing against an immovable object — attempting to shorten</div>
+    <p><strong>Example:</strong> Full-stack leg extension (pinned), pushing into a wall, belt, or strap.</p>
+    <div class="mech"><strong>Mechanism (Baar):</strong> Precise force control — ramp 3–5s up, hold 30s, ramp 3–5s down. Minimizes jerk. Sustained hold induces <strong>stress relaxation</strong> → load transfers through damaged core → <strong>scleraxis &amp; collagen I upregulation</strong>. Dynamic loading at matched TUT increases collagen II (scar) instead.</div>
+    <p><strong>Best for:</strong> Structural remodeling of degenerative core, all phases of rehab, chronic tendinopathy.</p>
+    <div class="vrd">✓ Preferred for structural remodeling (Baar protocol) — layer in after pain control</div>
+  </div>
+</div>
+
+<div class="rl sky"><strong>Quad Tendinopathy — Clinical Sequencing</strong>
+<ul>
+  <li><strong>Phase 1 Entry:</strong> Begin with yielding ISOs at 60–70° knee flexion (OKC or CKC). This avoids deep-flexion compressive load on the superior pole while still providing analgesic benefit.</li>
+  <li><strong>Mid-Phase 1:</strong> Progress yielding ISO angle toward 80–90° as tolerance builds. This progressively loads the quad tendon insertion.</li>
+  <li><strong>Late Phase 1 / Early Phase 2:</strong> Layer in overcoming ISOs at 60–70° OKC (leg extension, full stack pinned). This is when the structural remodeling stimulus is introduced.</li>
+  <li><strong>Rationale:</strong> Yielding ISOs are better tolerated early because the athlete controls position against gravity — familiar, lower threat. Overcoming ISOs require pushing into an immovable object at high effort, which can be provocative on an irritable quad tendon. Sequence yielding → overcoming, shallow → deep.</li>
+</ul></div>
+
+<div class="stitle">Protocol Comparison</div>
+<table class="xt">
+  <tr><th>Parameter</th><th>Overcoming (Baar)</th><th>Yielding (Rio)</th><th>Short-Duration</th></tr>
+  <tr><td><strong>Duration</strong></td><td>30s per hold</td><td>45–60s per hold</td><td>10s per hold</td></tr>
+  <tr><td><strong>Sets</strong></td><td>4 × 30s, 2 min rest</td><td>5 × 45s, 2 min rest</td><td>24 × 10s</td></tr>
+  <tr><td><strong>Intensity</strong></td><td>≥80% MVC, ramp 3–5s</td><td>70% MVC</td><td>85% MVC</td></tr>
+  <tr><td><strong>Goal</strong></td><td>Stress relaxation → Col I synthesis</td><td>Cortical inhibition release → analgesia</td><td>Pain modulation (if long holds not tolerated)</td></tr>
+  <tr><td><strong>Molecular</strong></td><td>↑ Scleraxis 2.6×, Col Iα1 3.1×</td><td>↓ Inhibition (27→55%), ↑ MVIC 18.7%</td><td>↑ AP tendon strain over 4 wks</td></tr>
+  <tr><td><strong>Jerk Risk</strong></td><td>Minimal</td><td>Moderate</td><td>Low</td></tr>
+  <tr><td><strong>Frequency</strong></td><td>1–2×/day, ≥6 hrs apart</td><td>Daily or 2–3×/day</td><td>Daily</td></tr>
+  <tr><td><strong>Best Phase</strong></td><td>Late Phase 1 onward — especially chronic</td><td>Phase 1 entry — pain reduction</td><td>Phase 1 — alternative</td></tr>
+  <tr><td><strong>Nutrition</strong></td><td>15g collagen + 200mg vit C pre</td><td>Optional</td><td>Optional</td></tr>
+</table>
+
+<div class="ev-g">
+  <div class="ev"><h5>Steffen et al. 2022 (Baar Lab)</h5><p>Rodent patellar tendinopathy: 4×30s overcoming ISOs → scleraxis 2.6× and collagen Iα1 3.1×. TUT-matched dynamic loading → collagen IIα1 (scar marker) instead.</p><span class="st">Isometric = Tendon Genes · Dynamic = Scar Genes</span></div>
+  <div class="ev"><h5>Baar 2019 — NBA Case Study</h5><p>21 y/o, 5-year chronic patellar tendinopathy. 18 months overcoming ISOs + gelatin/vit C. Independent surgeon: MRI "normal" — central core resolved.</p><span class="st">n=1 · MRI-Confirmed Structural Reversal</span></div>
+  <div class="ev"><h5>Rio et al. 2015 — Yielding ISOs</h5><p>5×45s yielding at 70% MVC. Pain 7/10 → 0.17/10 immediately. Cortical inhibition released. MVIC +18.7%. Lasted ≥45 min.</p><span class="st">Neurological Analgesia · 45 min Duration</span></div>
+</div>
+
+<div class="bl"><strong>Clinical Bottom Line (Baar, Tim Ferriss #797, 2025):</strong> For tendon <em>remodeling</em> → overcoming ISOs. For <em>pain modulation</em> → yielding ISOs. For <em>performance stiffness</em> → yielding ISOs. For quad tendinopathy, start with yielding at 60–70° and sequence toward overcoming as tolerance allows.</div>
+</div>
+
+<!-- H-TAB 1: OKC vs CKC -->
+<div class="tp" data-group="0">
+<div class="stitle">Open vs Closed Kinetic Chain — Loading Profiles for the Quad Tendon</div>
+
+<div class="ch-grid">
+  <div class="ch okc">
+    <h4>Open Kinetic Chain (OKC)</h4>
+    <p><strong>Example:</strong> Seated leg extension</p>
+    <p>As knee extends from 90° → 0°, moment arm increases, requiring increasing quad tendon tension. Peak tensile load near terminal extension.</p>
+    <p><strong>For quad tendinopathy:</strong> Mid-range OKC (60–70°) loads the quad tendon in tension WITHOUT deep-flexion compression of the superior pole — ideal for initial yielding ISOs and later overcoming ISO holds.</p>
+    <div class="rom-bar">
+      <span class="rom-s rom-sf" style="flex:3;">90–60° SAFE</span>
+      <span class="rom-s rom-ct" style="flex:2;">60–30° MONITOR</span>
+      <span class="rom-s rom-av" style="flex:1.5;">30–0° CAUTION</span>
+    </div>
+  </div>
+  <div class="ch ckc">
+    <h4>Closed Kinetic Chain (CKC)</h4>
+    <p><strong>Examples:</strong> Squat, leg press, lunge, Spanish squat</p>
+    <p>As knee flexion deepens beyond ~60°, quad tendon compressive load against the superior pole increases. Hamstring co-contraction provides stability.</p>
+    <p><strong>For quad tendinopathy:</strong> Shallow CKC (0–60°) minimizes compressive provocation. Spanish squat with belt shifts shear posteriorly. Manage depth before adding weight.</p>
+    <div class="rom-bar">
+      <span class="rom-s rom-sf" style="flex:3;">0–60° SAFE</span>
+      <span class="rom-s rom-ct" style="flex:2;">60–90° PROGRESS</span>
+      <span class="rom-s rom-av" style="flex:2;">>90° CAUTION</span>
+    </div>
+  </div>
+</div>
+
+<div class="stitle">ROM Windows by Exercise</div>
+<table class="xt">
+  <tr><th>Exercise</th><th>Type</th><th>Safe ROM</th><th>Progress To</th><th>Load Profile</th></tr>
+  <tr><td>Leg Extension (Yielding ISO)</td><td>OKC</td><td>60–70° hold</td><td>80–90°</td><td>Entry point. Tensile only; no compression at mid-range</td></tr>
+  <tr><td>Leg Extension (Overcoming ISO)</td><td>OKC</td><td>60–70° hold</td><td>45° → 30°</td><td>Structural remodel. Layer after yielding tolerance</td></tr>
+  <tr><td>Leg Extension (Isotonic)</td><td>OKC</td><td>90–45° arc</td><td>Full ROM</td><td>Tensile ↑ toward extension</td></tr>
+  <tr><td>Spanish Squat (ISO)</td><td>CKC</td><td>20–40°</td><td>40–70°</td><td>Belt shifts shear; ↓ PF compression</td></tr>
+  <tr><td>Leg Press</td><td>CKC</td><td>0–60°</td><td>0–90°+</td><td>Compression ↑ with depth</td></tr>
+  <tr><td>Squat Variations</td><td>CKC</td><td>Quarter → Half</td><td>Parallel+</td><td>Deep flexion provokes superior pole</td></tr>
+  <tr><td>Split Squat</td><td>CKC</td><td>Shallow</td><td>Full depth</td><td>Front knee depth = quad tendon load</td></tr>
+</table>
+
+<div class="rl sky"><strong>Tuura Adaptation Note (Quad vs Patellar)</strong><ul>
+  <li>Tuura recommends 60° for patellar tendinopathy ISOs and 90° for quad tendinopathy ISOs on leg extension.</li>
+  <li>This protocol starts yielding ISOs at 60–70° for quad tendinopathy to minimize early-stage compressive provocation, then progresses toward 90° as tolerance builds.</li>
+  <li>Decline squats — the standard for patellar tendinopathy — may NOT be optimal for quad tendinopathy (Sprague et al. 2019 JOSPT). Progress depth independently based on 24-hr response.</li>
+</ul></div>
+</div>
+
+<!-- H-TAB 2: PARADIGM -->
+<div class="tp" data-group="0">
+<div class="stitle">The Paradigm Shift — From "Irreversible" to "Active Remodeling"</div>
+
+<div class="para">
+  <div class="para-old">
+    <h4>Cook Continuum (2009/2016)</h4>
+    <p>Stage 3 degeneration has "limited to no" structural reversibility. Treat the "doughnut" (surrounding healthy tissue), not the "hole" (degenerative core). Evidence: cross-sectional histology, ¹⁴C data (2013) showing limited adult core renewal.</p>
+    <p><em>Limitation: No study has ever directly demonstrated that histologically confirmed degenerative tissue CANNOT recover. The claim is inferential.</em></p>
+  </div>
+  <div class="para-ar">→</div>
+  <div class="para-new">
+    <h4>Emerging Evidence (2018–2025)</h4>
+    <p>Degenerative tissue is actively turning over collagen (Heinemeier 2018: ~50% renewed). Overcoming ISOs activate tendon-specific repair genes in damaged core (Steffen 2022). Biopsy-confirmed normalization (Kongsgaard 2010: fibril density ↑70%). MRI resolution of central core pathology (Baar 2019 case).</p>
+    <p><strong>Clinical shift: Aim for BOTH doughnut strengthening AND core remodeling.</strong></p>
+  </div>
+</div>
+
+<div class="ev-g">
+  <div class="ev"><h5>Heinemeier 2018 — ¹⁴C Paradox</h5><p>Healthy tendon core = zero renewal. Tendinopathic tendons showed ~50% collagen turned over continuously for years. Degenerative tissue is biologically ACTIVE — not inert.</p><span class="st">Pathological Tendon ≠ Inert</span></div>
+  <div class="ev"><h5>Kongsgaard 2010 — Biopsy</h5><p>12 weeks HSR for patellar tendinopathy: fibril density ↑70%, fibril area ↓26%. Authors: "most likely due to production of new fibrils." Biopsy-confirmed structural normalization.</p><span class="st">Gold Standard Evidence</span></div>
+  <div class="ev"><h5>Öhberg 2004 + Gärdin 2010</h5><p>73% of tendons normalized on US at 3.8 yrs. MRI abnormal signal: 12/20 → 2/20 at 4.2 yrs. Long-term structural improvement is documented.</p><span class="st">Long-Term Imaging Resolution</span></div>
+  <div class="ev"><h5>Langberg 2007</h5><p>Eccentric training → 5-fold increase in peritendinous type I collagen synthesis in tendinopathic tendons, while healthy controls showed no change. Degenerative tendons respond MORE to loading.</p><span class="st">Pathological > Healthy Response</span></div>
+</div>
+</div>
+
+<!-- H-TAB 3: RESEARCHERS -->
+<div class="tp" data-group="0">
+<div class="stitle">Key Researchers & JackedAthlete Podcast</div>
+
+<div class="rs-g">
+  <div class="rs"><div class="rs-ic">KB</div><div class="rs-in"><h4>Keith Baar</h4><div class="rl2">UC Davis</div><p>10-min/6-hr loading window. Stress relaxation hypothesis. Overcoming > yielding for structural remodeling. Gelatin/vit C doubled collagen synthesis markers (Shaw 2017). NBA case study: MRI normalization.</p><span class="rs-tg">Stress Relaxation</span><span class="rs-tg">Collagen Nutrition</span><span class="rs-tg">Overcoming ISOs</span></div></div>
+  <div class="rs"><div class="rs-ic">JC</div><div class="rs-in"><h4>Jill Cook</h4><div class="rl2">La Trobe University</div><p>Continuum model (2009/2016). "Doughnut" concept. Four treatment domains: tendon, muscle, kinetic chain, brain. Clinical staging framework remains useful even as irreversibility claim is challenged.</p><span class="rs-tg">Continuum Model</span><span class="rs-tg">Doughnut Concept</span></div></div>
+  <div class="rs"><div class="rs-ic">ER</div><div class="rs-in"><h4>Ebonie Rio</h4><div class="rl2">La Trobe University</div><p>Isometric analgesia: 5×45s yielding ISOs → pain 7/10 to 0.17/10. Cortical inhibition release. Motor drive restoration. In-season pain management tool.</p><span class="rs-tg">Isometric Analgesia</span><span class="rs-tg">Cortical Inhibition</span></div></div>
+  <div class="rs"><div class="rs-ic">JT</div><div class="rs-in"><h4>Jake Tuura</h4><div class="rl2">JackedAthlete / Traverse City</div><p>4-stage protocol (Isometrics → Lifting → Store-and-Release → Sport). Three-domain framing: Brain, Muscle, Kinetic Chain. Motor cortex tools (metronome, saccades, tactile). Foam roller bridge progression. Achilles hopping series. 12-workout S&R sequence.</p><span class="rs-tg">4-Stage Protocol</span><span class="rs-tg">Motor Cortex</span><span class="rs-tg">Store-and-Release</span></div></div>
+  <div class="rs"><div class="rs-ic">PM</div><div class="rs-in"><h4>Peter Malliaras</h4><div class="rl2">Monash University</div><p>4-stage clinical protocol (JOSPT 2015). Contraction intensity = #1 exercise parameter. Progressive tendon loading framework with criteria-based advancement.</p><span class="rs-tg">4-Stage Model</span><span class="rs-tg">Load Management</span></div></div>
+  <div class="rs"><div class="rs-ic">FM</div><div class="rs-in"><h4>Falk Mersmann</h4><div class="rl2">Humboldt University, Berlin</div><p>Muscle-tendon imbalance in adolescents. Personalized isometric loading targeting 4.5–6.5% tendon strain. Berlin Protocol for youth athletes.</p><span class="rs-tg">Adolescent MTU</span><span class="rs-tg">Berlin Protocol</span></div></div>
+  <div class="rs"><div class="rs-ic">MK</div><div class="rs-in"><h4>Michael Kjaer</h4><div class="rl2">University of Copenhagen</div><p>Two-pool collagen model. Strain-driven synthesis. Sex differences in collagen metabolism (females show blunted post-exercise synthesis).</p><span class="rs-tg">Collagen Biology</span><span class="rs-tg">Sex Differences</span></div></div>
+</div>
+
+<div class="tu">
+  <h3>Jake Tuura & JackedAthlete Podcast</h3>
+  <div class="sub2">169+ episodes · Largest tendon-focused S&C library · Traverse City Tendon Summit</div>
+  <div class="tu-g">
+    <div class="tu-ep"><div class="en">#23 & #44</div><div class="et">Patellar Tendinopathy vs PFP</div><div class="eg">Jill Cook</div></div>
+    <div class="tu-ep"><div class="en">#159</div><div class="et">Patellar & Quad Tendons</div><div class="eg">Rodrigo Scattone</div></div>
+    <div class="tu-ep"><div class="en">#132</div><div class="et">Tendons & Berlin Method</div><div class="eg">Falk Mersmann</div></div>
+    <div class="tu-ep"><div class="en">#117</div><div class="et">Patellar & Achilles Rehab</div><div class="eg">Stefan Valdes</div></div>
+    <div class="tu-ep"><div class="en">#58</div><div class="et">Patellar Tendon Rehab</div><div class="eg">Enda King</div></div>
+    <div class="tu-ep"><div class="en">#108</div><div class="et">Achilles Tendons</div><div class="eg">Karin Silbernagel</div></div>
+  </div>
+</div>
+</div>
+
+</div><!-- /ctn -->
+</div><!-- /sec-0 -->
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION B: REHAB ROADMAP                   -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="top-section" id="sec-1">
+<div class="ctn">
+
+<!-- THREE DOMAINS -->
+<div class="stitle">Three Rehabilitation Domains (Tuura)</div>
+<div class="dom-g">
+  <div class="dom br"><h5>1. Brain</h5><p>Cortical inhibition → activation. Isometrics restore normal motor drive. Accelerated with metronome (60 bpm), saccadic eye movements, tactile quad feedback.</p></div>
+  <div class="dom mu"><h5>2. Muscle</h5><p>Quad atrophy + calf deficit = primary functional losses. HSR restores size and strength. Soleus-hamstring co-contraction protects the knee.</p></div>
+  <div class="dom kc"><h5>3. Kinetic Chain</h5><p>Pain changes movement: hip-dominant jumping, stiff-knee landing, extended-limb decel. Store-and-release restores elastic function.</p></div>
+</div>
+
+<div class="spec-bar">
+  <div class="sp s1"><h5>Phase 1</h5><p>Isometric Loading</p><span class="fr">Daily/2×day</span></div>
+  <div class="sp s2"><h5>Phase 2</h5><p>Heavy Slow Resistance</p><span class="fr">4-day cycle</span></div>
+  <div class="sp s3"><h5>Phase 3</h5><p>Store &amp; Release</p><span class="fr">6-day cycle</span></div>
+  <div class="sp s4"><h5>Phase 4</h5><p>Return to Sport</p><span class="fr">Maintain</span></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSub(1,0)">Phase 1</div>
+  <div class="tab" onclick="showSub(1,1)">Phase 2</div>
+  <div class="tab" onclick="showSub(1,2)">Phase 3</div>
+  <div class="tab" onclick="showSub(1,3)">Phase 4</div>
+  <div class="tab" onclick="showSub(1,4)">Monitor</div>
+  <div class="tab" onclick="showSub(1,5)">Maintain</div>
+</div>
+
+<!-- R-TAB 0: PHASE 1 -->
+<div class="tp active" data-group="1">
+<div class="stitle">Phase 1 — Isometric Loading & Pain Modulation · Weeks 1–3+</div>
+
+<div class="iso-n yi">
+  <strong>1A. Yielding ISO — Pain Modulation Entry Point (Rio Protocol, Adapted for Quad Tendon)</strong>
+  Spanish squat (belt, 30–40°), wall sit (60°), or single-leg leg extension hold at 60–70° flexion. <strong>5 × 30–45s at 70% effort, 2 min rest.</strong> Begin at 60–70° to avoid deep-flexion compressive provocation of the superior pole. Progress angle toward 80–90° over sessions as tolerance builds. Mechanism: cortical inhibition release, safe re-introduction of tendon load.<br>
+  <em>Why yielding first:</em> Better tolerated early — athlete controls position against gravity. Lower perceived threat on irritable quad tendon. Establishes pain-free loading window before introducing overcoming stimulus.
+</div>
+<div class="iso-n ov">
+  <strong>1B. Overcoming ISO — Structural Remodeling (Baar Protocol, Layered In)</strong>
+  Seated leg extension, full stack pinned. 60–70° flexion (mid-range OKC). Ramp 3–5s → hold 30s → release 3–5s. <strong>4 reps, 2 min rest.</strong> 15g collagen + 200mg vit C 30–60 min pre. 1–2×/day, ≥6 hrs apart.<br>
+  <em>When to introduce:</em> Once yielding ISOs at 80–90° are tolerated at ≤2/10 for 3+ sessions. This is the structural remodeling stimulus — stress relaxation → collagen I in damaged core.
+</div>
+<div class="iso-n neu">
+  <strong>Motor Cortex Enhancement (Tuura)</strong>
+  During quad isometric exercises: listen to a metronome at 60 bpm, perform saccadic eye movements (up/down, side/side) with each beat, place hand on quad to feel contraction. Synergistic effect on restoring normal brain–tendon motor drive.
+</div>
+
+<table class="xt">
+  <tr><th>Exercise</th><th>Dose</th><th>Pain</th><th>Notes</th></tr>
+  <tr><td>Yielding ISO: Leg Extension Hold</td><td>5 × 30–45s</td><td>≤3/10</td><td>60–70° OKC → progress to 90°. Single leg. 70% effort.</td></tr>
+  <tr><td>Yielding ISO: Spanish Squat</td><td>5 × 30–45s</td><td>≤3/10</td><td>Belt. 30–40° CKC → progress depth. 70% effort.</td></tr>
+  <tr><td>Yielding ISO: Wall Sit</td><td>5 × 30–45s</td><td>≤3/10</td><td>60° CKC. Alternative. Single-leg when ready.</td></tr>
+  <tr><td>Overcoming ISO: Leg Extension</td><td>4 × 30s</td><td>≤3/10</td><td>Full stack pinned. 60–70° OKC. ≥80%. <em>Layer in when ready.</em></td></tr>
+  <tr><td>Foam Roller Bridge (DL → SL → SL+CR)</td><td>3 × 30s</td><td>0/10</td><td>Feet on roller, met heads not toes. Soleus-hamstring co-contraction.</td></tr>
+  <tr><td>ISO Lunge / Split Squat</td><td>Accum 3 min/side</td><td>0–2/10</td><td>Hold position. Tripod foot pressure. Rec fem stretch on back leg.</td></tr>
+  <tr><td>Single-Leg Stand</td><td>Accum 3 min/side</td><td>0/10</td><td>Tripod foot. Add weight when easy. Balance + proprioception.</td></tr>
+  <tr><td>SLR (all planes)</td><td>3 × 10 ea</td><td>0/10</td><td>Hip maintenance.</td></tr>
+  <tr><td>Hip Flexor Mobility</td><td>3 × 30s ea</td><td>0/10</td><td>↓ Rec fem tension on quad tendon.</td></tr>
+</table>
+
+<div class="rl sky"><strong>Foot Tripod Emphasis (Tuura)</strong><ul>
+  <li>For all CKC exercises: weight through heel, 1st metatarsal head, and 5th metatarsal head — NOT the toes.</li>
+  <li>Athletes with patellar/quad tendinopathy often "toe grip" the ground. This disrupts skeletal alignment up the kinetic chain.</li>
+  <li>Cue: "Push through the tripod" on every standing isometric and all subsequent phases.</li>
+</ul></div>
+
+<div class="rl wrm"><strong>Foam Roller Bridge Progression (Tuura)</strong><ul>
+  <li><strong>Level 1:</strong> Double-leg bridge on roller — calf raise, hold 30s. Heels off ground, met heads on roller.</li>
+  <li><strong>Level 2:</strong> Single-leg bridge — one leg raised, calf raise, hold 30s.</li>
+  <li><strong>Level 3:</strong> Single-leg bridge with slow calf raises — plantarflex/dorsiflex for length of set.</li>
+  <li>Progress when 3 × 30s is easy at current level. Targets soleus-hamstring co-contraction — if this area has a deficit, the knee compensates and setbacks are likely.</li>
+</ul></div>
+
+<div class="rl amb"><strong>"Twist in the Knee" Corrective Sequence (Tuura) — Pre-ISO Warmup Option</strong><ul>
+  <li>If the athlete reports the knee feeling "locked" or restricted, run through this 10-movement sequence before the ISO session:</li>
+  <li>Calcaneal eversion (20 ea) → Tibial IR (20 ea) → Wall SL bridge (30s ea) → 90/90 hip lift (1 min) → 90/90 switches (20 ea) → Arm bar (20 ea) → Bench adductor (20 ea) → Full squat hold (2 min) → DB side bend (20 ea) → Hanging knee raise (20)</li>
+  <li>Works upstream and downstream to restore tibial rotation, calcaneal mobility, hip rotation, and trunk integration.</li>
+</ul></div>
+
+<div class="rl wrm"><strong>Phase 1 Troubleshooting</strong><ul>
+  <li>Stage 1 is meant to be standalone — remove all other tendon-loading activity and build back up.</li>
+  <li>Exception: very low-load sport skills that barely load the quad tendon (e.g., light rallying for tennis). Remove if increased pain response.</li>
+  <li>If tendon is very irritable, start lighter on ISOs and increase difficulty over sessions — don't force the 70% target on day one.</li>
+  <li>If 2×/day full sessions aren't possible: one full session + one quad ISO only, or one full session + exercises 3 & 4 (bodyweight ISOs) in the second.</li>
+  <li>Warmup: 2 sub-threshold quad ISO holds (30–45s light, 30–45s medium) before working sets. These don't count toward the 5 sets.</li>
+  <li>If excessive VL tightness: foam roll VL 2 min/side + couch stretch 2 min/side before or after ISO session.</li>
+</ul></div>
+
+<div class="crit"><strong>Criteria to Advance to Phase 2</strong>
+Next-day pain ≤3/10 regularly (morning or provocation test) · Yielding ISOs tolerated at 80–90° ≤2/10 for 5+ sessions · Overcoming ISOs introduced and tolerated ≤3/10 · Foam roller bridge: single-leg with calf raises manageable · ISO lunge/split squat and SL stand approaching 3 min continuous · Strength and endurance similar side-to-side · Sport sessions (if any) tolerated without next-day regression
+</div>
+</div>
+
+<!-- R-TAB 1: PHASE 2 -->
+<div class="tp" data-group="1">
+<div class="stitle">Phase 2 — Heavy Slow Resistance & Lifting · 4-Day Cycle · Weeks 3–12+</div>
+
+<div class="iso-n ov"><strong>Overcoming ISOs Continue on Non-HSR Days (min 2×/wk)</strong>Continue Baar protocol for ongoing structural remodeling. This maintains the core repair stimulus while isotonic work builds surrounding tissue.</div>
+<div class="iso-n yi"><strong>Yielding ISOs as Pre-Session Tool on Symptomatic Days</strong>If tendon is symptomatic before HSR, use 3 × 30s yielding at 70% as warm-up analgesia.</div>
+
+<div class="rl sky"><strong>4-Day Cycle Structure (Adapted from Tuura)</strong><ul>
+  <li><strong>Day 1 — Squat + Split Squat:</strong> Achilles hopping progression → Knee-dominant squat → Split squat → Lateral lunge</li>
+  <li><strong>Day 2 — Isometrics:</strong> Quad ISO (yielding or overcoming) + Foam roller bridge + ISO lunge/split squat + SL stand</li>
+  <li><strong>Day 3 — Hip Hinge + Step Up:</strong> Achilles hopping progression → Hip hinge → Step up → Lateral sled drag</li>
+  <li><strong>Day 4 — Isometrics + Calves/Hips:</strong> Quad ISO + Soleus (bent-knee CR 3×20) + Gastroc (straight-knee CR 3×10) + Bench adductor/abductor (4×25)</li>
+  <li>Repeat cycle continuously or rest 1 day between cycles.</li>
+</ul></div>
+
+<table class="xt">
+  <tr><th>Exercise</th><th>Dose</th><th>Pain</th><th>Notes</th></tr>
+  <tr><td>Achilles Hopping Progression</td><td>4 × varies</td><td>≤2/10</td><td>8-level progression: band pogo → DL pogo → alt → SL → hurdles → tuck jumps. One level per session.</td></tr>
+  <tr><td>Knee-Dominant Squat (goblet/front/back)</td><td>5 × 5→4→3 (3-wk wave)</td><td>≤3/10</td><td>3s ecc / 3s con. Heel elevated OK. 2–3 RIR. Knees forward = knee loading.</td></tr>
+  <tr><td>Split Squat (FFE/flat/RFE)</td><td>5 × 5→4→3 ea (3-wk wave)</td><td>≤3/10</td><td>3s ecc / 3s con. Front knee to ~90°. 2–3 RIR. 3 min rest.</td></tr>
+  <tr><td>Lateral Lunge</td><td>3 × 10 ea</td><td>≤2/10</td><td>Inside hand weight. Sternum–knee–ankle alignment. Hip IR + foot pronation. Not loaded heavy.</td></tr>
+  <tr><td>Hip Hinge (BB/DB RDL, trap bar DL)</td><td>5 × 5→4→3 (3-wk wave)</td><td>0/10</td><td>3s ecc / 3s con. Glute-ham emphasis. Posterior chain balance.</td></tr>
+  <tr><td>Step Up (front/side)</td><td>5 × 5→4→3 ea (3-wk wave)</td><td>≤3/10</td><td>~60° knee bend. Keep knee soft — no snap-back. 3 min rest.</td></tr>
+  <tr><td>Lateral Sled Drag</td><td>5 × 20 yd ea</td><td>0/10</td><td>Hip IR + foot pronation. Light-moderate load. Controlled steps.</td></tr>
+  <tr><td>Leg Extension (OKC 90–45° isotonic)</td><td>3 × 10–12</td><td>≤3/10</td><td>Progress arc → full ROM over weeks.</td></tr>
+  <tr><td>Nordic Curl (assisted)</td><td>3 × 5–6</td><td>0/10</td><td>Eccentric emphasis. Posterior chain.</td></tr>
+</table>
+
+<div class="rl sky"><strong>Achilles Hopping Progression (Tuura) — Embedded in Lifting Days</strong><ul>
+  <li><strong>1.</strong> Band-assisted DL pogos (4×25) → <strong>2.</strong> DL pogos (4×20) → <strong>3.</strong> Alternate-leg pogos (4×10/leg) → <strong>4.</strong> SL pogos (4×10/leg)</li>
+  <li><strong>5.</strong> Low hurdle hops (4×10) → <strong>6.</strong> Medium hurdle hops (4×10) → <strong>7.</strong> DL tuck jumps (4×5) → <strong>8.</strong> SL tuck jumps (4×3/leg)</li>
+  <li>Progress one level per session if: good ankle stiffness, heel doesn't drop, no excessive knee bend, ≥1 min rest between sets.</li>
+  <li><strong>Rationale:</strong> If the ankle/Achilles can't store and release energy, the knee compensates. Developing this early protects the quad tendon during Phase 3.</li>
+</ul></div>
+
+<div class="pms">
+  <div class="pm"><div class="lb">Tempo</div><div class="vl">3s ecc / 3s con → Performance</div></div>
+  <div class="pm"><div class="lb">Wave</div><div class="vl">Wk1: 5 reps → Wk2: 4 → Wk3: 3</div></div>
+  <div class="pm"><div class="lb">Cycle</div><div class="vl">Repeat wave if criteria not met</div></div>
+  <div class="pm"><div class="lb">Tempo Switch</div><div class="vl">Controlled down, explosive up when tolerating well</div></div>
+</div>
+
+<div class="rl wrm"><strong>Phase 2 Troubleshooting</strong><ul>
+  <li>Sport skills can progress slightly: standing shots → shots on the move, light dribbling → cones, easy skipping → moderate intensity. Regress if pain increases.</li>
+  <li>3-week rep wave (5→4→3). If criteria not met after one wave, restart at week 1 with heavier loads. Repeat until benchmarks are hit.</li>
+  <li>Lifting warmup: running variations 100 yd each (jog, backwards jog, shuffle, carioca, skip) or a low-level spring game (e.g., spikeball) to warm the Achilles and patellar/quad tendons before hopping progression.</li>
+  <li>Strength exercises can be alternated between sessions or kept the same — personal preference. Key: consistently getting stronger over weeks.</li>
+  <li>Tempo: begin with health tempo (3/3). Switch to performance tempo (controlled down, explosive up) when tolerating well and seeking more stimulus. Heavier loads become possible with performance tempo.</li>
+</ul></div>
+
+<div class="crit"><strong>Criteria to Advance to Phase 3</strong>
+Next-day pain ≤3/10 regularly · Est. squat max ≥1.5× BW · Split squat and step up improved + consistent side-to-side · Lateral lunge/sled drag: good hip IR and foot pronation, minimal restriction · Achilles hopping progression completed through SL tuck jumps with good ankle stiffness · OKC full ROM tolerated · SL balance ≥30s eyes closed
+</div>
+</div>
+
+<!-- R-TAB 2: PHASE 3 -->
+<div class="tp" data-group="1">
+<div class="stitle">Phase 3 — Store-and-Release + Continued Lifting · 6-Day Cycle · Weeks 8–18+</div>
+
+<div class="iso-n ov"><strong>Overcoming ISOs Maintained 2×/Week</strong>Ongoing structural stimulus. Perform on ISO days (Days 2, 5).</div>
+
+<div class="rl sky"><strong>6-Day Cycle Structure (Adapted from Tuura)</strong><ul>
+  <li><strong>Day 1 — Store-and-Release:</strong> Landing → Jumping → Accel/Decel → COD (see S&R tab for 12-workout progression)</li>
+  <li><strong>Day 2 — Isometrics:</strong> Full ISO session (quad ISO + foam roller bridge + ISO lunge + SL stand)</li>
+  <li><strong>Day 3 — Squat + Split Squat:</strong> Achilles hops → Squat → Split squat → Lateral lunge (same as Phase 2)</li>
+  <li><strong>Day 4 — Store-and-Release:</strong> Same as Day 1, continue progressing through 12-workout sequence</li>
+  <li><strong>Day 5 — Isometrics + Calves/Hips:</strong> Quad ISO + Soleus + Gastroc + Bench add/abd</li>
+  <li><strong>Day 6 — Hip Hinge + Step Up:</strong> Achilles hops → Hinge → Step up → Lateral sled drag (same as Phase 2)</li>
+  <li><strong>Sequencing logic:</strong> S&R day is most likely to provoke — followed by ISO day to settle, then lifting when ready.</li>
+</ul></div>
+
+<table class="xt">
+  <tr><th>Category</th><th>Progression</th><th>Direction</th></tr>
+  <tr><td><strong>Landing</strong></td><td>Bilateral trap bar land → Split land → Staggered depth drop → Bilateral jump to unilateral land</td><td>↑ Unilateral, ↑ height</td></tr>
+  <tr><td><strong>Jumping</strong></td><td>Band-assisted → Seated box → Standing box → Approach → Continuous approach</td><td>50% → 100% effort</td></tr>
+  <tr><td><strong>Accel/Decel</strong></td><td>Tempo intervals 70% → Flying sprints 90–100% → Accel/decel 70% → Accel/decel 90–100%</td><td>↑ Intensity, ↓ volume</td></tr>
+  <tr><td><strong>Change of Direction</strong></td><td>45° zig-zag → 90° box → 180° 5-10-5 → 180° 10-20-10</td><td>70% → 90% → 100% effort</td></tr>
+</table>
+
+<div class="bl"><strong>Key principle:</strong> Each category progresses from low intensity / high volume to high intensity / low volume. All four categories advance simultaneously across 12 workouts. See the <strong>Store &amp; Release</strong> tab for the full 12-workout breakdown.</div>
+
+<div class="rl wrm"><strong>Phase 3 Troubleshooting</strong><ul>
+  <li>Sport skills can progress further: shots against a defender, dribbling against a defender, light bounding. Regress if pain increases.</li>
+  <li>In the latter half of Phase 3, integrate the sport implement into S&R movements — racquet in hand during COD, ball during accel/decel, etc.</li>
+  <li>Setbacks are a normal part of Phase 3 — don't panic. Use ISO days to settle. Take an extra rest or ISO day if not ready for the next S&R session.</li>
+  <li>Warmup: running variations or low-level spring game → 2–3 warmup sets at lower intensity for each S&R exercise.</li>
+  <li>Rest: 1–2 min in early workouts (50–70% intensity); 2–3 min in later workouts (90–100%).</li>
+</ul></div>
+
+<div class="crit"><strong>Criteria to Advance to Phase 4</strong>
+Next-day pain ≤3/10 regularly · All 12 S&R workouts completed at 100% effort · Confident landing, jumping, accel/decel, and COD mirroring sport demands · Minimal side-to-side difference · Squat 1.5× BW est. for 6 reps ≤2/10 · VISA-P ≥80/100 · "Thoughtless, fearless movement" (Gifford)
+</div>
+</div>
+
+<!-- R-TAB 3: PHASE 4 -->
+<div class="tp" data-group="1">
+<div class="stitle">Phase 4 — Return to Sport · Weeks 14–26+</div>
+
+<div class="iso-n yi"><strong>Isometrics in Phase 4 — Lifelong Tools</strong>Overcoming ISOs 1–2×/wk for structural maintenance. Yielding ISOs as pre-match pain tool (3 × 30s at 70%). Continue collagen/vit C during competition blocks.</div>
+
+<div class="rl sky"><strong>Weekly Structure (Adapted from Tuura)</strong><ul>
+  <li>Replace S&R days with sport practice/competition. Keep: Day 1 = Sport, Day 2 = ISOs, Day 3 = Lifting.</li>
+  <li>If schedule doesn't allow clean rotation: no more than 3 high-intensity training/competition days per week in the first year back from quad tendinopathy.</li>
+  <li>Maintain Stage 2 Lifting exercises ≥2×/week (squats, hinges, step ups, split squats).</li>
+  <li>Continue Stage 1 ISOs as needed — before/after training, on rest days.</li>
+  <li>Monitor next-day pain for the rest of the athletic career. Immediate action if pain responses increase.</li>
+</ul></div>
+
+<div class="stitle" style="margin-top:14px;">Return to Play Ladder</div>
+<div class="rtp">
+  <div class="rtp-r"><div class="rtp-w" style="background:#7dab7d;">Wk 1–2</div><div class="rtp-c"><div class="ti">Movement Drills</div><div class="de">Footwork, accel/decel. No ball/contact. Shadow play.</div></div><div class="rtp-d">30–45'</div></div>
+  <div class="rtp-r"><div class="rtp-w" style="background:#6a9e6a;">Wk 2–3</div><div class="rtp-c"><div class="ti">Modified Sport Drills</div><div class="de">Moderate intensity with implement. Monitor 24-hr.</div></div><div class="rtp-d">45–60'</div></div>
+  <div class="rtp-r"><div class="rtp-w" style="background:#5a8f5a;">Wk 3–4</div><div class="rtp-c"><div class="ti">Full Practice</div><div class="de">Progressive intensity. Full movement patterns.</div></div><div class="rtp-d">60–90'</div></div>
+  <div class="rtp-r"><div class="rtp-w" style="background:#4a7f4a;">Wk 4–5</div><div class="rtp-c"><div class="ti">Scrimmages / Match Play</div><div class="de">Simulated competition. ACWR monitoring.</div></div><div class="rtp-d">90'+</div></div>
+  <div class="rtp-r"><div class="rtp-w" style="background:#3d6e3d;">Wk 5+</div><div class="rtp-c"><div class="ti">Full Competition</div><div class="de">Full return. Monitor 24-hr post-match.</div></div><div class="rtp-d">MATCH</div></div>
+</div>
+
+<div class="crit"><strong>Return to Competition Criteria</strong>Full 75–90 min practice ≤2/10 · 3 consecutive full weeks without regression · All S&R benchmarks met · VISA-P ≥80/100 · PT + coach + athlete alignment · "Thoughtless, fearless movement"</div>
+</div>
+
+<!-- R-TAB 4: MONITORING -->
+<div class="tp" data-group="1">
+<div class="stitle">24-Hour Pain Rule — Traffic Light System</div>
+
+<div class="tl">
+  <div class="tl-i g"><h5>✓ Green — Progress</h5><p>Pain ≤3/10 during exercise AND baseline within 24 hrs → <strong>maintain or progress.</strong></p></div>
+  <div class="tl-i a"><h5>! Amber — Caution</h5><p>Pain above baseline next AM but <5/10 → <strong>reduce 10–20%. Monitor 2 sessions.</strong></p></div>
+  <div class="tl-i r"><h5>✗ Red — Flare</h5><p>Pain ≥5/10 beyond 24 hrs → <strong>activate flare protocol.</strong></p></div>
+</div>
+
+<div class="rl sky"><strong>Pain Monitoring Methods (Tuura)</strong><ul>
+  <li><strong>Option 1 — Pain Provocation Test:</strong> Single-leg decline squat to 90° (or max angle). 1 rep, same time daily. If pain at baseline → previous day's load tolerated. If worse → exceeded capacity.</li>
+  <li><strong>Option 2 — Next Morning Pain:</strong> Getting out of bed and walking. Compare stiffness/pain to previous morning. Increased = capacity exceeded.</li>
+  <li>Next-day pain is <em>always</em> the guiding light. During-training pain ≤3/10 is allowable (some athletes tolerate 1/10, some 5/10 — let next-day response calibrate).</li>
+</ul></div>
+
+<div class="rl red"><strong>Flare Protocol (Flares are normal — not failure)</strong><ul>
+  <li><strong>1:</strong> Reduce to last tolerated load (one step back, NOT complete rest).</li>
+  <li><strong>2:</strong> Maintain min 3×/wk with overcoming ISOs as absolute floor.</li>
+  <li><strong>3:</strong> Yielding ISO analgesia: 5 × 45s at 70% MVC.</li>
+  <li><strong>4:</strong> Pain ≤3/10 for 3 sessions → re-progress at 50% of triggering load jump.</li>
+  <li><strong>5:</strong> If in Phase 2/3, you can regress one phase (e.g., Lifting back to ISOs, S&R to Lifting) — decrease intensity, decrease volume, or both — until pain settles, then re-progress.</li>
+  <li><strong>6:</strong> Communicate with all stakeholders.</li>
+</ul></div>
+
+<div class="stitle">Outcome Monitoring Schedule</div>
+<table class="xt">
+  <tr><th>Measure</th><th>Frequency</th><th>Details</th></tr>
+  <tr><td>NPRS (0–10)</td><td>Every session</td><td>Pre, during, post, next AM.</td></tr>
+  <tr><td>VISA-P</td><td>Every 4 wks</td><td>Track function; goal ≥80/100.</td></tr>
+  <tr><td>SL Decline Squat Test</td><td>Daily (provocation)</td><td>Standardized 1-rep provocation. Same time daily.</td></tr>
+  <tr><td>sRPE Training Load</td><td>Daily</td><td>RPE × duration. Track ALL activities.</td></tr>
+  <tr><td>Strength Benchmarks</td><td>Every 4 wks</td><td>Press, squat est. 1RM, SL metrics.</td></tr>
+  <tr><td>Morning Stiffness</td><td>Daily</td><td>0–10. >5 min = irritation flag.</td></tr>
+  <tr><td>US Imaging</td><td>Every 8–12 wks</td><td>Thickness, echogenicity, vascularity.</td></tr>
+</table>
+</div>
+
+<!-- R-TAB 5: MAINTENANCE -->
+<div class="tp" data-group="1">
+<div class="stitle">Long-Term Tendon Health & Maintenance</div>
+
+<div class="mg">
+  <div class="mc"><h5>Strength Training</h5><p>Heavy quad-dominant <strong>2–3×/wk year-round</strong>. Include ≥1 SL exercise per session. Squats, split squats, step ups, hinges.</p></div>
+  <div class="mc"><h5>Overcoming ISOs</h5><p><strong>1–2×/wk lifelong</strong> as ongoing structural stimulus. 4 × 30s, ≥80% MVC.</p></div>
+  <div class="mc"><h5>Plyometric</h5><p><strong>1–2×/wk in-season</strong> to preserve tendon stiffness. Bilateral + unilateral. Achilles hopping + sport-specific.</p></div>
+  <div class="mc"><h5>Load Monitoring</h5><p>sRPE weekly. <strong>ACWR 0.8–1.3.</strong> Avoid spikes after rest periods. ≤3 high-intensity days/wk in first year back.</p></div>
+  <div class="mc"><h5>Yielding ISO Warm-Up</h5><p>3 × 30s at 70% as <strong>pre-competition tool</strong> if symptomatic.</p></div>
+  <div class="mc"><h5>Nutrition Protocol</h5><p><strong>15g collagen + 200mg vit C</strong> pre-loading during high-load blocks. ~1g protein/lb BW/day. Adequate carbs/fats.</p></div>
+  <div class="mc"><h5>Sleep & Recovery</h5><p>~8 hrs/night. Consistent sleep/wake times. Tendon accumulates damage during the day and repairs at night (circadian-dependent).</p></div>
+  <div class="mc"><h5>Daily Movement</h5><p>10,000 steps/day. Chronic sedentary behavior + high blood sugar can negatively impact tendon health. Motion is lotion.</p></div>
+</div>
+
+<div class="rl wrm"><strong>10 Principles for Long-Term Tendon Health (Tuura)</strong><ul>
+  <li>1. Address the brain deficit — enough time with ISOs + neurosensory tools to normalize inhibition/activation.</li>
+  <li>2. Address the muscle deficit — enough time strengthening quads, calves, entire limb with HSR.</li>
+  <li>3. Address the soleus-hamstring deficit — foam roller bridge, hopping progression, co-contraction training.</li>
+  <li>4. Address the hopping deficit — if the ankle/Achilles can't store energy, the knee compensates.</li>
+  <li>5. Eat right — protein, collagen/glycine/proline, vitamin C.</li>
+  <li>6. Sleep enough — tendon repair is circadian-dependent.</li>
+  <li>7. Move enough — 10,000 steps, avoid prolonged sedentary periods.</li>
+  <li>8. Don't change loads fast — gradual progression of S&R loads prevents blow-ups.</li>
+  <li>9. Appreciate the healing process — tendons don't have a set recovery time. Listen to next-day pain.</li>
+  <li>10. Be aware of psychosocial factors — biopsychosocial model. Thoughts, emotions, behaviors, environment all impact rehab.</li>
+</ul></div>
+
+<div class="rl wrm"><strong>Expected Timeline (Criteria-Based, Not Calendar-Based)</strong><ul>
+  <li><strong>Phase 1:</strong> Wks 1–4. Pain controlled, yielding → overcoming sequenced, irritability reduced.</li>
+  <li><strong>Phase 2:</strong> Wks 3–12. 4-day lifting cycle, Achilles hopping completed, bilateral squat to depth, SL strength emerging.</li>
+  <li><strong>Phase 3:</strong> Wks 8–18. 6-day cycle with S&R, 12-workout progression completed, 1.5× BW squat, on-field clearance.</li>
+  <li><strong>Phase 4:</strong> Wks 14–26. Full practice tolerance, match play clearance, lifelong maintenance begins.</li>
+</ul></div>
+
+<div style="background:var(--slate);color:#fff;border-radius:6px;padding:12px;font-size:11.5px;">
+  <strong>Clinical Note:</strong> This framework must be individualized. All parameters are starting recommendations. Progression/regression decisions should be collaborative and criteria-driven. The 24-hour symptom response always governs advancement.
+</div>
+</div>
+
+</div><!-- /ctn -->
+</div><!-- /sec-1 -->
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION C: STORE & RELEASE                 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="top-section" id="sec-2">
+<div class="ctn">
+
+<div class="stitle">12-Workout Store-and-Release Progression (Adapted from Tuura for Quad Tendinopathy)</div>
+
+<div class="bl"><strong>Structure:</strong> Each workout covers 4 categories — Landing, Jumping, Accel/Decel, COD. Progress one workout per S&R session if: good technique (Function) AND no increased next-day pain (Pain). If either fails, repeat that workout next session. Intensity climbs (50% → 100%), volume drops (high reps → low reps). Adapt exercises to sport demands — the below is a general template.</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSub(2,0)">WK 1–3</div>
+  <div class="tab" onclick="showSub(2,1)">WK 4–6</div>
+  <div class="tab" onclick="showSub(2,2)">WK 7–9</div>
+  <div class="tab" onclick="showSub(2,3)">WK 10–12</div>
+</div>
+
+<!-- S&R TAB 0: WK 1-3 -->
+<div class="tp active" data-group="2">
+<div class="stitle">Workouts 1–3 · Low Intensity / High Volume · 50–70% Effort</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 1 <span class="wk-tag">50% Jump · 70% Run</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Bilateral Trap Bar/DB Land</div><div class="de">Stand tall, drop to 60–90° flexion, hold 2s, stand. Even ankle/knee/hip bend.</div></div><div class="wk-dose">3 × 5</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Band-Assisted Jump (50%)</div><div class="de">Grab bands to unload BW. Squat to 60–90°, jump at 50% effort. Continuous.</div></div><div class="wk-dose">4 × 20</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Tempo Intervals (70%)</div><div class="de">4 cones × 20 yd. Accel to 70% → hold → decel to stop.</div></div><div class="wk-dose">6 × 60 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">45° Zig-Zag (70%)</div><div class="de">5 cones, 5 yd apart at 45°. Both directions.</div></div><div class="wk-dose">5 ea × 3 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 2 <span class="wk-tag">50% Jump · 70% Run</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Bilateral Trap Bar/DB Land</div><div class="de">Increase load from Workout 1.</div></div><div class="wk-dose">3 × 5</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Seated Box Jump (50%)</div><div class="de">12–18" box. Seated start → explode up. Land 60–90°. Step down, reset.</div></div><div class="wk-dose">4 × 10</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Tempo Intervals (70%)</div><div class="de">Same as WK1 — increase to 8 sets.</div></div><div class="wk-dose">8 × 60 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">90° Box (70%)</div><div class="de">4 cones in box, 5 yd apart. Both directions.</div></div><div class="wk-dose">5 ea × 3 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 3 <span class="wk-tag">50% Jump · 70% Run</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Bilateral Trap Bar/DB Land</div><div class="de">Continue increasing load.</div></div><div class="wk-dose">3 × 5</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Standing Box Jump (50%)</div><div class="de">Standing start → explode onto box. Land 60–90°. Step down, reset.</div></div><div class="wk-dose">4 × 10</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Tempo Intervals (70%)</div><div class="de">Increase to 10 sets.</div></div><div class="wk-dose">10 × 60 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">180° 5-10-5 (70%)</div><div class="de">3 cones, 5 yd apart. Start middle, cut each end. Both directions.</div></div><div class="wk-dose">5 ea × 2 cuts</div></div>
+</div>
+</div>
+
+<!-- S&R TAB 1: WK 4-6 -->
+<div class="tp" data-group="2">
+<div class="stitle">Workouts 4–6 · Moderate Intensity · 50% Jump → Approach · 70–100% Run</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 4 <span class="wk-tag">50% Jump · 90–100% Sprint</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">DB Split Land</div><div class="de">DBs in hand. Drop quickly into split stance, hold 2s. Alternate sides.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Continuous Squat Jump (50%)</div><div class="de">Standing, 50% jump, land 60–90°, immediately jump again. Continuous.</div></div><div class="wk-dose">4 × 10</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Flying Sprints (90–100%)</div><div class="de">20 yd accel → 10 yd hold at 90–100% → 30 yd decel.</div></div><div class="wk-dose">3 × 60 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">180° 10-20-10 (70%)</div><div class="de">Same as 5-10-5 but cones 10 yd apart. Bigger space = more speed.</div></div><div class="wk-dose">5 ea × 2 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 5 <span class="wk-tag">50% Jump · 90% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">DB Split Land</div><div class="de">Increase load.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Approach Box Jump (50%)</div><div class="de">1 step forward, plant, explode onto box. Alternate approach leg. Land 60–90°.</div></div><div class="wk-dose">4 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Flying Sprints (90–100%)</div><div class="de">Increase to 4 sets.</div></div><div class="wk-dose">4 × 60 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">45° Zig-Zag (90%)</div><div class="de">Same as WK1 pattern. Intensity ↑ to 90%, sets ↓ to 4 ea.</div></div><div class="wk-dose">4 ea × 3 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 6 <span class="wk-tag">50% Jump · 90% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">DB Split Land</div><div class="de">Continue increasing load.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Continuous Approach Jump (50%)</div><div class="de">Step, plant, jump, land, repeat down a path. All reps one plant, turn, switch plant going back. SL option if applicable.</div></div><div class="wk-dose">4 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Flying Sprints (90–100%)</div><div class="de">Increase to 5 sets.</div></div><div class="wk-dose">5 × 60 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">90° Box (90%)</div><div class="de">Same as WK2 pattern. Intensity ↑ to 90%, sets ↓ to 4 ea.</div></div><div class="wk-dose">4 ea × 3 cuts</div></div>
+</div>
+</div>
+
+<!-- S&R TAB 2: WK 7-9 -->
+<div class="tp" data-group="2">
+<div class="stitle">Workouts 7–9 · High Intensity · 100% Jump · 70–90% Accel/Decel</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 7 <span class="wk-tag">100% Jump · 70% A/D · 90% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Staggered Depth Drop</div><div class="de">Drop from height. Land staggered, most weight on front leg, 60–90° flexion, hold 2s.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Band-Assisted Jump (100%)</div><div class="de">Same as WK1 but now 100% effort. Continuous.</div></div><div class="wk-dose">4 × 10</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Accel/Decel (70%)</div><div class="de">10 yd accel to 70% → 5 yd decel to stop. Vary start/stop positions.</div></div><div class="wk-dose">6 × 15 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">180° 5-10-5 (90%)</div><div class="de">Same as WK3 pattern. Intensity ↑ to 90%, sets ↓ to 4 ea.</div></div><div class="wk-dose">4 ea × 2 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 8 <span class="wk-tag">100% Jump · 70% A/D · 90% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Staggered Depth Drop</div><div class="de">Increase height of fall.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Seated Box Jump (100%)</div><div class="de">Same as WK2 but 100% — raise box height.</div></div><div class="wk-dose">4 × 5</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Accel/Decel (70%)</div><div class="de">Increase to 8 sets.</div></div><div class="wk-dose">8 × 15 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">180° 10-20-10 (90%)</div><div class="de">Same as WK4 pattern. Intensity ↑ to 90%, sets ↓ to 4 ea.</div></div><div class="wk-dose">4 ea × 2 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 9 <span class="wk-tag">100% Jump · 70% A/D · 100% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Staggered Depth Drop</div><div class="de">Continue increasing height.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Standing Box Jump (100%)</div><div class="de">Same as WK3 but 100% — raise box height.</div></div><div class="wk-dose">4 × 5</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Accel/Decel (70%)</div><div class="de">Increase to 10 sets.</div></div><div class="wk-dose">10 × 15 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">45° Zig-Zag (100%)</div><div class="de">Same as WK5 pattern. Now 100%, sets ↓ to 3 ea.</div></div><div class="wk-dose">3 ea × 3 cuts</div></div>
+</div>
+</div>
+
+<!-- S&R TAB 3: WK 10-12 -->
+<div class="tp" data-group="2">
+<div class="stitle">Workouts 10–12 · Max Intensity · 100% Everything · Low Volume</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 10 <span class="wk-tag">100% Jump · 90–100% A/D · 100% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Bilateral Jump → Unilateral Land</div><div class="de">Jump off two legs, land on one. Hold 2s. Even ankle/knee/hip bend. Start low.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Continuous Squat Jump (100%)</div><div class="de">Same as WK4 but 100% effort.</div></div><div class="wk-dose">4 × 5</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Accel/Decel (90–100%)</div><div class="de">10 yd accel at 90–100% → 5 yd decel. Vary start positions. Can time sprints.</div></div><div class="wk-dose">6 × 15 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">90° Box (100%)</div><div class="de">Same as WK6 pattern. Now 100%, sets ↓ to 3 ea.</div></div><div class="wk-dose">3 ea × 3 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 11 <span class="wk-tag">100% Jump · 90–100% A/D · 100% COD</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Bilateral Jump → Unilateral Land</div><div class="de">Increase jump height.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Approach Box Jump (100%)</div><div class="de">Same as WK5 but 100% — raise box height.</div></div><div class="wk-dose">4 × 3 ea</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Accel/Decel (90–100%)</div><div class="de">Increase to 8 sets.</div></div><div class="wk-dose">8 × 15 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">180° 5-10-5 (100%)</div><div class="de">Same as WK7 pattern. Now 100%, sets ↓ to 3 ea.</div></div><div class="wk-dose">3 ea × 2 cuts</div></div>
+</div>
+
+<div class="wk-card">
+  <div class="wk-hdr">Workout 12 <span class="wk-tag">100% Everything · Final Benchmark</span></div>
+  <div class="wk-row"><div class="wk-cat land">Landing</div><div class="wk-det"><div class="ti">Bilateral Jump → Unilateral Land</div><div class="de">Max height. Confident, controlled single-leg landing.</div></div><div class="wk-dose">3 × 5 ea</div></div>
+  <div class="wk-row"><div class="wk-cat jump">Jumping</div><div class="wk-det"><div class="ti">Continuous Approach Jump (100%)</div><div class="de">Same as WK6 but 100%. Full effort, full confidence.</div></div><div class="wk-dose">4 × 3 ea</div></div>
+  <div class="wk-row"><div class="wk-cat accel">Accel / Decel</div><div class="wk-det"><div class="ti">Accel/Decel (90–100%)</div><div class="de">10 sets. Max intensity, minimal volume.</div></div><div class="wk-dose">10 × 15 yd</div></div>
+  <div class="wk-row"><div class="wk-cat cod">COD</div><div class="wk-det"><div class="ti">180° 10-20-10 (100%)</div><div class="de">Same as WK8 pattern. Now 100%, sets ↓ to 3 ea. Final S&R benchmark.</div></div><div class="wk-dose">3 ea × 2 cuts</div></div>
+</div>
+
+<div class="crit"><strong>Workout 12 Completion = Ready for Phase 4 RTP</strong>
+All 4 categories at 100% effort with good technique · No increased next-day pain · Confident bilateral + unilateral landing · Full-speed accel/decel/COD · Minimal side-to-side difference · Sport implement integrated in latter workouts
+</div>
+</div>
+
+</div><!-- /ctn -->
+</div><!-- /sec-2 -->
+
+<div class="fn">Quadriceps Tendinopathy · Unified Clinical Protocol · Research + Roadmap + Store-and-Release · Baar/Rio/Cook/Tuura/Malliaras/Mersmann · Confidential Clinical Reference</div>
+
+<script>
+function showTop(n){
+  document.querySelectorAll('.top-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
+  document.querySelectorAll('.top-section').forEach((s,i)=>s.classList.toggle('active',i===n));
+}
+function showSub(group,n){
+  const panels=document.querySelectorAll(`.tp[data-group="${group}"]`);
+  const section=document.getElementById('sec-'+group);
+  const tabs=section.querySelectorAll('.tab');
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===n));
+  panels.forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+</script>
+</body>
+</html>
